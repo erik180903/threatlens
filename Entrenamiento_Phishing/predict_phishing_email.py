@@ -56,7 +56,7 @@ _SISTEMA = Path(__file__).resolve().parent.parent / "Sistema"
 sys.path.insert(0, str(_SISTEMA))
 from contrato_alerta import nueva_alerta, validar, tecnicas                # noqa: E402
 
-DIR_MODELOS = Path("modelos")
+DIR_MODELOS = Path(__file__).resolve().parent / "modelos"
 ORDEN_SEVERIDAD = ["ninguna", "bajo", "medio", "alto"]
 
 # Reglas de adjunto. Conocimiento de dominio, no aprendido de datos.

@@ -14,12 +14,13 @@ class ClienteAdvancedHunting:
         self.token = None
 
     def autenticar(self):
-        app = msal.PublicClientApplication(
+        app = msal.ConfidentialClientApplication(
             self.client_id,
             authority="https://login.microsoftonline.com/" + self.tenant_id,
+            client_credential=self.client_secret,
         )
-        ambitos = ["https://graph.microsoft.com/ThreatHunting.Read.All"]
-        resultado = app.acquire_token_interactive(scopes=ambitos)
+        ambitos = ["https://graph.microsoft.com/.default"]
+        resultado = app.acquire_token_for_client(scopes=ambitos)
         if "access_token" not in resultado:
             print("Error de autenticación:")
             print(resultado)
@@ -37,6 +38,8 @@ class ClienteAdvancedHunting:
         }
         cuerpo = {"Query": kql}
         respuesta = requests.post(url, headers=cabeceras, json=cuerpo)
+        codigo = respuesta.status_code
+        print("Código:", codigo)
         if respuesta.status_code != 200:
             print("Código:", respuesta.status_code)
             print("Respuesta de la API:")

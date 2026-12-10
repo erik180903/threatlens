@@ -1,0 +1,10 @@
+msal==1.39.0
+requests
+python-dotenv
+pymongo[srv]==4.20.1
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1
+joblib==1.6.0
+google-genai==3.6.1
+pydantic==2.14.4

@@ -149,15 +149,10 @@ class DetectorAccesosRemotos:
     MIN_EQUIPOS_A2 = 25      # por debajo de esto A2 extrapola
 
     @classmethod
-    def desde_config(cls, ruta="config_accesos.json"):
-        """Construye el detector leyendo config_accesos.json.
-
-        Es la forma en que deberia instanciarlo el sistema: los parametros
-        del entorno (cuantos equipos, que herramientas estan autorizadas,
-        como se redacta la alerta) viven en un archivo, no repartidos por
-        el codigo. Pasar de laboratorio a produccion es cambiar una
-        palabra en 'activo', no buscar constructores.
-        """
+    def desde_config(cls, ruta=None):
+        """Construye el detector leyendo config_accesos.json."""
+        if ruta is None:
+            ruta = os.path.join(_AQUI, "config_accesos.json")
         if not os.path.exists(ruta):
             raise FileNotFoundError(
                 f"Falta {ruta}. Copia el que viene con el modulo y ajusta "
@@ -171,7 +166,13 @@ class DetectorAccesosRemotos:
                            f"Disponibles: {list(cfg['perfiles'])}")
         p = cfg["perfiles"][nombre]
 
-        det = cls(dir_modelos=p.get("dir_modelos", "modelos_accesos"),
+        # Ancla dir_modelos a la carpeta del detector si viene relativo,
+        # para que funcione desde cualquier directorio (p. ej. el conector).
+        dm = p.get("dir_modelos", "modelos_accesos")
+        if not os.path.isabs(dm):
+            dm = os.path.join(_AQUI, dm)
+
+        det = cls(dir_modelos=dm,
                   inventario=p.get("inventario_autorizado"),
                   modo_alerta=p.get("modo_alerta", "verificacion"),
                   equipos=p.get("equipos"))

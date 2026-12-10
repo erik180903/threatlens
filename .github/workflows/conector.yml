@@ -1,0 +1,31 @@
+name: Conector ThreatLens
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'     # cada 15 min (best-effort en GitHub)
+  workflow_dispatch:            # botón para correrlo a mano
+
+jobs:
+  conector:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Instalar dependencias
+        run: pip install -r Sistema/gestion_logs/requirements.txt
+
+      - name: Ejecutar el conector
+        working-directory: Sistema/gestion_logs
+        env:
+          TENANT_ID:      ${{ secrets.TENANT_ID }}
+          CLIENT_ID:      ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET:  ${{ secrets.CLIENT_SECRET }}
+          MONGODB_URI:    ${{ secrets.MONGODB_URI }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python conector.py
