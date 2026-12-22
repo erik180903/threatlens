@@ -25,7 +25,13 @@ export function useAlertas() {
 
         async function cargar() {
       try {
-        const respuesta = await fetch("/api/alertas");
+        const sesionCruda = localStorage.getItem("tl_sesion");
+        const sesion = sesionCruda ? JSON.parse(sesionCruda) : null;
+        const token = sesion ? sesion.token : "";
+
+        const respuesta = await fetch("/api/alertas", {
+          headers: { Authorization: "Bearer " + token },
+        });
 
         if (!respuesta.ok) {
           throw new Error(`/api/alertas respondio ${respuesta.status}`);
