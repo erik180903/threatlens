@@ -192,13 +192,13 @@ export function PaginaUsuarios() {
             <tbody>
               {equipos.map(function (eq) {
                 return (
-                  <tr key={eq.id}>
+                  <tr key={eq.host}>
                     <td>{eq.host}</td>
                     <td className="admin__mono">{eq.ip}</td>
                     <td>{eq.sistema}</td>
                     <td><Estado valor={eq.estado} /></td>
                     <td className="admin__acciones">
-                      <button className="admin__baja" onClick={function () { darDeBajaEquipo(eq.id); }}>
+                      <button className="admin__baja" onClick={function () { darDeBajaEquipo(eq.host); }}>
                         Baja
                       </button>
                     </td>
