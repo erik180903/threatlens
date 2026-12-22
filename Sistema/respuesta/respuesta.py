@@ -96,3 +96,10 @@ def generar_recomendaciones(alerta, cliente=None, reintentos=3):
                 time.sleep(2 ** intento)   # 1 s, luego 2 s, luego 4 s
                 continue
             raise
+        except errors.ClientError as e:
+            # 429/RESOURCE_EXHAUSTED: se agoto la cuota por minuto. Espera mas
+            # tiempo (la cuota del plan gratuito se restablece por minuto).
+            if getattr(e, "code", None) == 429 and intento < reintentos - 1:
+                time.sleep(30 * (intento + 1))   # 30 s, luego 60 s
+                continue
+            raise
