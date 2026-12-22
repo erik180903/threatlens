@@ -1,14 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Modal } from "../componentes/Modal";
 import "./PaginaUsuarios.css";
 
-// Datos de ejemplo. Cuando exista el backend, estas listas se llenan desde
-// la API (equipos monitoreados y cuentas de usuario); la pantalla no cambia.
-const EQUIPOS_INICIALES = [
-  { id: 1, host: "srv-archivos", ip: "172.29.65.165", sistema: "Windows 11", estado: "Activo" },
-  { id: 2, host: "PC-GERENCIA", ip: "172.29.65.40", sistema: "Windows 11", estado: "Activo" },
-  { id: 3, host: "SRV-CONTA", ip: "172.29.65.12", sistema: "Windows Server 2022", estado: "Activo" },
-];
+// Arma los encabezados con el token de la sesion (para las llamadas protegidas).
+function cabeceras() {
+  const crudo = localStorage.getItem("tl_sesion");
+  const sesion = crudo ? JSON.parse(crudo) : null;
+  const token = sesion ? sesion.token : "";
+  return { "Content-Type": "application/json", Authorization: "Bearer " + token };
+}
 
 const USUARIOS_INICIALES = [
   { id: 1, nombre: "Erik Bravo", correo: "erik.bravo@empresa.com", rol: "administrador", estado: "Activo" },
@@ -107,7 +107,7 @@ function FormularioUsuario(props) {
 }
 
 export function PaginaUsuarios() {
-  const estadoEquipos = useState(EQUIPOS_INICIALES);
+  const estadoEquipos = useState([]);
   const equipos = estadoEquipos[0];
   const ponEquipos = estadoEquipos[1];
 
@@ -123,14 +123,22 @@ export function PaginaUsuarios() {
   const modalUsuario = estadoModalUsuario[0];
   const ponModalUsuario = estadoModalUsuario[1];
 
-  function agregarEquipo(datos) {
-    const nuevo = { id: Date.now(), host: datos.host, ip: datos.ip, sistema: datos.sistema, estado: "Activo" };
-    ponEquipos(equipos.concat(nuevo));
+    async function agregarEquipo(datos) {
+    await fetch("/api/equipos", {
+      method: "POST",
+      headers: cabeceras(),
+      body: JSON.stringify(datos),
+    });
     ponModalEquipo(false);
+    cargarEquipos();
   }
 
-  function darDeBajaEquipo(id) {
-    ponEquipos(equipos.filter(function (eq) { return eq.id !== id; }));
+  async function darDeBajaEquipo(host) {
+    await fetch("/api/equipos?host=" + encodeURIComponent(host), {
+      method: "DELETE",
+      headers: cabeceras(),
+    });
+    cargarEquipos();
   }
 
   function agregarUsuario(datos) {
@@ -142,6 +150,18 @@ export function PaginaUsuarios() {
   function eliminarUsuario(id) {
     ponUsuarios(usuarios.filter(function (us) { return us.id !== id; }));
   }
+
+  async function cargarEquipos() {
+    const r = await fetch("/api/equipos", { headers: cabeceras() });
+    if (r.ok) {
+      const lista = await r.json();
+      ponEquipos(lista);
+    }
+  }
+
+  useEffect(function () {
+    cargarEquipos();
+  }, []);
 
   return (
     <div className="admin">
