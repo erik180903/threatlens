@@ -54,6 +54,17 @@ export function PaginaLogin() {
       <form className="login__tarjeta" onSubmit={alEnviar}>
         <div className="login__marca">ThreatLens</div>
         <p className="login__subtitulo">Acceso al panel de monitoreo</p>
+        <label className="login__campo">
+          <span>Usuario</span>
+          <input
+            type="text"
+            value={usuario}
+            onChange={function (e) {
+              ponUsuario(e.target.value);
+            }}
+            autoFocus
+          />
+        </label>
 
         <label className="login__campo">
           <span>Contraseña</span>
@@ -64,19 +75,6 @@ export function PaginaLogin() {
               ponClave(e.target.value);
             }}
           />
-        </label>
-
-        <label className="login__campo">
-          <span>Rol</span>
-          <select
-            value={rol}
-            onChange={function (e) {
-              ponRol(e.target.value);
-            }}
-          >
-            <option value="administrador">Administrador</option>
-            <option value="personal">Personal</option>
-          </select>
         </label>
 
         {error ? <p className="login__error">{error}</p> : null}
