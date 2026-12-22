@@ -10,12 +10,6 @@ function cabeceras() {
   return { "Content-Type": "application/json", Authorization: "Bearer " + token };
 }
 
-const USUARIOS_INICIALES = [
-  { id: 1, nombre: "Erik Bravo", correo: "erik.bravo@empresa.com", rol: "administrador", estado: "Activo" },
-  { id: 2, nombre: "Ana Soto", correo: "ana.soto@empresa.com", rol: "personal", estado: "Activo" },
-  { id: 3, nombre: "Luis Mora", correo: "luis.mora@empresa.com", rol: "personal", estado: "Inactivo" },
-];
-
 // Etiqueta de estado (Activo / Inactivo) con su color.
 function Estado(props) {
   const valor = props.valor;
@@ -75,18 +69,40 @@ function FormularioUsuario(props) {
   const rol = estadoRol[0];
   const ponRol = estadoRol[1];
 
+  const estadoUsuario = useState("");
+  const usuario = estadoUsuario[0];
+  const ponUsuario = estadoUsuario[1];
+
+  const estadoClave = useState("");
+  const clave = estadoClave[0];
+  const ponClave = estadoClave[1];
+
   function alEnviar(evento) {
     evento.preventDefault();
-    if (nombre.trim() === "" || correo.trim() === "") {
+    if (usuario.trim() === "" || clave.trim() === "" || nombre.trim() === "") {
       return;
     }
-    alGuardar({ nombre: nombre.trim(), correo: correo.trim(), rol: rol });
+    alGuardar({
+      usuario: usuario.trim(),
+      contrasena: clave,
+      nombre: nombre.trim(),
+      correo: correo.trim(),
+      rol: rol,
+    });
   }
 
   return (
     <form className="formulario" onSubmit={alEnviar}>
       <h3 className="formulario__titulo">Alta de usuario</h3>
       <label className="formulario__campo">
+      <label className="formulario__campo">
+        <span>Usuario (para iniciar sesión)</span>
+        <input type="text" value={usuario} onChange={function (e) { ponUsuario(e.target.value); }} autoFocus />
+      </label>
+      <label className="formulario__campo">
+        <span>Contraseña</span>
+        <input type="password" value={clave} onChange={function (e) { ponClave(e.target.value); }} />
+      </label>
         <span>Nombre</span>
         <input type="text" value={nombre} onChange={function (e) { ponNombre(e.target.value); }} autoFocus />
       </label>
@@ -111,7 +127,7 @@ export function PaginaUsuarios() {
   const equipos = estadoEquipos[0];
   const ponEquipos = estadoEquipos[1];
 
-  const estadoUsuarios = useState(USUARIOS_INICIALES);
+  const estadoUsuarios = useState([]);
   const usuarios = estadoUsuarios[0];
   const ponUsuarios = estadoUsuarios[1];
 
@@ -141,14 +157,22 @@ export function PaginaUsuarios() {
     cargarEquipos();
   }
 
-  function agregarUsuario(datos) {
-    const nuevo = { id: Date.now(), nombre: datos.nombre, correo: datos.correo, rol: datos.rol, estado: "Activo" };
-    ponUsuarios(usuarios.concat(nuevo));
+  async function agregarUsuario(datos) {
+    await fetch("/api/usuarios", {
+      method: "POST",
+      headers: cabeceras(),
+      body: JSON.stringify(datos),
+    });
     ponModalUsuario(false);
+    cargarUsuarios();
   }
 
-  function eliminarUsuario(id) {
-    ponUsuarios(usuarios.filter(function (us) { return us.id !== id; }));
+  async function eliminarUsuario(usuario) {
+    await fetch("/api/usuarios?usuario=" + encodeURIComponent(usuario), {
+      method: "DELETE",
+      headers: cabeceras(),
+    });
+    cargarUsuarios();
   }
 
   async function cargarEquipos() {
@@ -159,8 +183,17 @@ export function PaginaUsuarios() {
     }
   }
 
+  async function cargarUsuarios() {
+    const r = await fetch("/api/usuarios", { headers: cabeceras() });
+    if (r.ok) {
+      const lista = await r.json();
+      ponUsuarios(lista);
+    }
+  }
+
   useEffect(function () {
     cargarEquipos();
+    cargarUsuarios();
   }, []);
 
   return (
@@ -231,13 +264,13 @@ export function PaginaUsuarios() {
             <tbody>
               {usuarios.map(function (us) {
                 return (
-                  <tr key={us.id}>
-                    <td>{us.nombre}</td>
-                    <td className="admin__mono">{us.correo}</td>
+                  <tr key={us.usuario}>
+                    <td>{us.nombre || us.usuario}</td>
+                    <td className="admin__mono">{us.correo || "—"}</td>
                     <td className="admin__rol">{us.rol}</td>
-                    <td><Estado valor={us.estado} /></td>
+                    <td><Estado valor={us.estado || "Activo"} /></td>
                     <td className="admin__acciones">
-                      <button className="admin__baja" onClick={function () { eliminarUsuario(us.id); }}>
+                      <button className="admin__baja" onClick={function () { eliminarUsuario(us.usuario); }}>
                         Eliminar
                       </button>
                     </td>
