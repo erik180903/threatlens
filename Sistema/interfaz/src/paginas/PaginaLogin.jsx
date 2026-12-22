@@ -19,25 +19,34 @@ export function PaginaLogin() {
   const error = estadoError[0];
   const ponError = estadoError[1];
 
-  // Rol con el que se entra. Mientras no haya backend, se elige aqui para
-  // poder ver las dos vistas (personal y administrador).
-  const estadoRol = useState("administrador");
-  const rol = estadoRol[0];
-  const ponRol = estadoRol[1];
 
-  function alEnviar(evento) {
+  async function alEnviar(evento) {
     evento.preventDefault();
+    ponError("");
 
     if (usuario.trim() === "" || clave.trim() === "") {
       ponError("Escribe usuario y contraseña.");
       return;
     }
 
-    // Cascaron: todavia no hay autenticacion real. Se crea una sesion
-    // local (con su rol) y se entra. La validacion contra un backend se
-    // integra despues; el rol vendra de la cuenta, no de este selector.
-    sesion.iniciar({ nombre: usuario.trim(), rol: rol });
-    navegar("/alertas", { replace: true });
+    try {
+      const respuesta = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ usuario: usuario.trim(), clave: clave }),
+      });
+
+      if (!respuesta.ok) {
+        ponError("Usuario o contraseña incorrectos.");
+        return;
+      }
+
+      const datos = await respuesta.json();
+      sesion.iniciar({ nombre: datos.nombre, rol: datos.rol, token: datos.token });
+      navegar("/alertas", { replace: true });
+    } catch (e) {
+      ponError("No se pudo conectar con el servidor. Intenta de nuevo.");
+    }
   }
 
   return (
@@ -45,18 +54,6 @@ export function PaginaLogin() {
       <form className="login__tarjeta" onSubmit={alEnviar}>
         <div className="login__marca">ThreatLens</div>
         <p className="login__subtitulo">Acceso al panel de monitoreo</p>
-
-        <label className="login__campo">
-          <span>Usuario</span>
-          <input
-            type="text"
-            value={usuario}
-            onChange={function (e) {
-              ponUsuario(e.target.value);
-            }}
-            autoFocus
-          />
-        </label>
 
         <label className="login__campo">
           <span>Contraseña</span>
@@ -89,8 +86,7 @@ export function PaginaLogin() {
         </button>
 
         <p className="login__nota">
-          Acceso de demostración: cualquier usuario y contraseña. La
-          autenticación real se integra más adelante.
+          Ingresa con las credenciales que te asignaron.
         </p>
       </form>
     </div>
