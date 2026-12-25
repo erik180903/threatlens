@@ -111,7 +111,8 @@ class handler(BaseHTTPRequestHandler):
                 if cuenta is not None and cuenta.get("correo"):
                     valores.append(cuenta.get("correo"))
                 datos = leer_alertas(valores)
-            cuerpo = json.dumps(datos).encode("utf-8")            self.send_response(200)
+            cuerpo = json.dumps(datos).encode("utf-8")            
+            self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
             self.wfile.write(cuerpo)
