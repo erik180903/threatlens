@@ -29,12 +29,16 @@ function FormularioEquipo(props) {
   const ip = estadoIp[0];
   const ponIp = estadoIp[1];
 
+  const estadoAsignado = useState("");
+  const asignado = estadoAsignado[0];
+  const ponAsignado = estadoAsignado[1];
+
   function alEnviar(evento) {
     evento.preventDefault();
     if (host.trim() === "" || ip.trim() === "") {
       return;
     }
-    alGuardar({ host: host.trim(), ip: ip.trim(), sistema: "Por detectar" });
+    alGuardar({ host: host.trim(), ip: ip.trim(), sistema: "Por detectar", usuario: asignado });
   }
 
   return (
@@ -48,6 +52,15 @@ function FormularioEquipo(props) {
         <span>Dirección IP</span>
         <input type="text" value={ip} onChange={function (e) { ponIp(e.target.value); }} />
       </label>
+      <label className="formulario__campo">
+        <span>Usuario asignado</span>
+        <select value={asignado} onChange={function (e) { ponAsignado(e.target.value); }}>
+          <option value="">— sin asignar —</option>
+          {props.usuarios.map(function (u) {
+            return <option key={u.usuario} value={u.usuario}>{u.usuario} ({u.rol})</option>;
+          })}
+        </select>
+      </label>      
       <button type="submit" className="formulario__boton">Dar de alta</button>
     </form>
   );
@@ -218,6 +231,7 @@ export function PaginaUsuarios() {
                 <th>Nombre de host</th>
                 <th>Dirección IP</th>
                 <th>Sistema</th>
+                <th>Usuario asignado</th>                
                 <th>Estado</th>
                 <th aria-label="Acciones"></th>
               </tr>
@@ -229,6 +243,7 @@ export function PaginaUsuarios() {
                     <td>{eq.host}</td>
                     <td className="admin__mono">{eq.ip}</td>
                     <td>{eq.sistema}</td>
+                    <td>{eq.usuario || "—"}</td>                    
                     <td><Estado valor={eq.estado} /></td>
                     <td className="admin__acciones">
                       <button className="admin__baja" onClick={function () { darDeBajaEquipo(eq.host); }}>
@@ -284,7 +299,7 @@ export function PaginaUsuarios() {
 
       {modalEquipo ? (
         <Modal alCerrar={function () { ponModalEquipo(false); }}>
-          <FormularioEquipo alGuardar={agregarEquipo} />
+        <FormularioEquipo alGuardar={agregarEquipo} usuarios={usuarios} />
         </Modal>
       ) : null}
 
