@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useSesion } from "../sesion/ProveedorSesion";
 import "./Layout.css";
+import { useExpiracionSesion } from "../sesion/useExpiracionSesion";
 
 // Decide la clase del enlace segun si la ruta esta activa. Se escribe
 // como funcion (no desestructurada) para leer estado.isActive en dos pasos.
@@ -23,6 +24,8 @@ export function Layout() {
   function alCerrarSesion() {
     sesion.cerrar();
     navegar("/login", { replace: true });
+  // RF17: cerrar la sesion automaticamente tras 30 min de inactividad.
+    useExpiracionSesion(alCerrarSesion);
   }
 
   function alAlternarMenu() {
