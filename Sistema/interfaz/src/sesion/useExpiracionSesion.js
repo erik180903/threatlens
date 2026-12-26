@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 const LIMITE_MS = 30 * 1000;
 
 // Eventos que cuentan como actividad del usuario.
-const EVENTOS = ["mousedown", "keydown", "scroll", "touchstart", "mousemove"];
+//const EVENTOS = ["mousedown", "keydown", "scroll", "touchstart", "mousemove"];
+const EVENTOS = ["mousedown", "keydown"];
 
 // Cierra la sesion tras 30 min sin actividad. Guarda la hora de la ultima
 // actividad y la revisa cada 30 s; asi funciona aunque la pestana se haya
