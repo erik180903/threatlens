@@ -56,7 +56,13 @@ export function PaginaAlertas() {
         return false;
       }
     }
-
+    const dia = String(a.fecha || "").slice(0, 10);
+    if (filtros.desde !== "" && dia < filtros.desde) {
+      return false;
+    }
+    if (filtros.hasta !== "" && dia > filtros.hasta) {
+      return false;
+    }
     return true;
   });
 

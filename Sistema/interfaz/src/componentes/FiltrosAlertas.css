@@ -46,3 +46,26 @@
   color: var(--texto);
   border-color: var(--primario);
 }
+.filtros__fecha {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texto-tenue);
+  font-size: 13px;
+}
+
+.filtros__fecha input {
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 13px;
+  color-scheme: dark;
+}
+
+.filtros__fecha input:focus {
+  outline: none;
+  border-color: var(--primario);
+}

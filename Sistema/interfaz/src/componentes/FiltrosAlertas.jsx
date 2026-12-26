@@ -14,7 +14,7 @@ const NIVELES = [
   { valor: "bajo", texto: "Riesgo bajo" },
 ];
 
-export const FILTROS_VACIOS = { vector: "todos", nivel: "todos", texto: "" };
+export const FILTROS_VACIOS = { vector: "todos", nivel: "todos", texto: "", desde: "", hasta: "" };
 
 export function FiltrosAlertas(props) {
   const filtros = props.filtros;
@@ -30,7 +30,9 @@ export function FiltrosAlertas(props) {
   const hayFiltro =
     filtros.vector !== "todos" ||
     filtros.nivel !== "todos" ||
-    filtros.texto !== "";
+    filtros.texto !== "" ||
+    filtros.desde !== "" ||
+    filtros.hasta !== "";
 
   return (
     <div className="filtros">
@@ -75,7 +77,27 @@ export function FiltrosAlertas(props) {
           );
         })}
       </select>
+      <label className="filtros__fecha">
+        <span>Desde</span>
+        <input
+          type="date"
+          value={filtros.desde}
+          onChange={function (e) {
+            cambiar("desde", e.target.value);
+          }}
+        />
+      </label>
 
+      <label className="filtros__fecha">
+        <span>Hasta</span>
+        <input
+          type="date"
+          value={filtros.hasta}
+          onChange={function (e) {
+            cambiar("hasta", e.target.value);
+          }}
+        />
+      </label>
       {hayFiltro ? (
         <button
           className="filtros__limpiar"
