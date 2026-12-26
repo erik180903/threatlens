@@ -6,12 +6,16 @@ import { FiltrosAlertas, FILTROS_VACIOS } from "../componentes/FiltrosAlertas";
 import { ResumenConteos } from "../componentes/ResumenConteos";
 import { Modal } from "../componentes/Modal";
 import { GraficasAlertas } from "../componentes/GraficasAlertas";
+import { useSesion } from "../sesion/ProveedorSesion";
+import { exportarAlertasPdf } from "../utiles/exportarPdf";
 
 export function PaginaAlertas() {
   const datos = useAlertas();
   const alertas = datos.alertas;
   const cargando = datos.cargando;
   const error = datos.error;
+  const sesion = useSesion();
+  const usuario = sesion.usuario;
 
   // Se guarda el ID, no la alerta.
   const estadoSeleccion = useState(null);
@@ -80,6 +84,22 @@ export function PaginaAlertas() {
         </h2>
 
         <FiltrosAlertas filtros={filtros} ponFiltros={ponFiltros} />
+        <div className="alertas__acciones">
+          <button
+            type="button"
+            className="alertas__exportar"
+            onClick={function () {
+              const info = {
+                usuario: usuario ? usuario.nombre : "",
+                desde: filtros.desde,
+                hasta: filtros.hasta,
+              };
+              exportarAlertasPdf(visibles, info);
+            }}
+          >
+            Exportar PDF
+          </button>
+        </div>
 
         <ResumenConteos
           alertas={alertas}

@@ -69,3 +69,25 @@
   outline: none;
   border-color: var(--primario);
 }
+
+.alertas__acciones {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.alertas__exportar {
+  padding: 8px 14px;
+  border: 1px solid var(--primario);
+  border-radius: 8px;
+  background: var(--primario);
+  color: #06201d;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.alertas__exportar:hover {
+  opacity: 0.9;
+}
