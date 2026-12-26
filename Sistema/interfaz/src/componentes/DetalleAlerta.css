@@ -46,3 +46,9 @@
   font-size: 13px;
   color: var(--texto);
 }
+
+.detalle-alerta__acciones {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}

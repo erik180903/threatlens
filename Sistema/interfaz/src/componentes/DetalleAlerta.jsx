@@ -6,6 +6,7 @@ import { TecnicasMitre } from "./TecnicasMitre";
 import { ListaMotivos } from "./ListaMotivos";
 import { formatearFecha } from "../utiles/fecha";
 import { Recomendaciones } from "./Recomendaciones";
+import { exportarAlertaPdf } from "../utiles/exportarPdf";
 
 // Protocolo deducido del puerto, solo para mostrarlo en la cabecera.
 // No participa en ninguna deteccion: es comodidad de lectura.
@@ -245,6 +246,20 @@ export function DetalleAlerta(props) {
       </BloqueDatos>
 
       <Recomendaciones recomendaciones={alerta.recomendaciones} />
+
+      {props.puedeExportar ? (
+        <div className="detalle-alerta__acciones">
+          <button
+            type="button"
+            className="alertas__exportar"
+            onClick={function () {
+              exportarAlertaPdf(alerta);
+            }}
+          >
+            Exportar esta alerta a PDF
+          </button>
+        </div>
+      ) : null}
     </article>
   );
 }

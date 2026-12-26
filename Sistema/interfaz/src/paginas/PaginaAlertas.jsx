@@ -84,22 +84,25 @@ export function PaginaAlertas() {
         </h2>
 
         <FiltrosAlertas filtros={filtros} ponFiltros={ponFiltros} />
-        <div className="alertas__acciones">
-          <button
-            type="button"
-            className="alertas__exportar"
-            onClick={function () {
-              const info = {
-                usuario: usuario ? usuario.nombre : "",
-                desde: filtros.desde,
-                hasta: filtros.hasta,
-              };
-              exportarAlertasPdf(visibles, info);
-            }}
-          >
-            Exportar PDF
-          </button>
-        </div>
+        
+        {usuario && usuario.rol === "administrador" ? (
+          <div className="alertas__acciones">
+            <button
+              type="button"
+              className="alertas__exportar"
+              onClick={function () {
+                const info = {
+                  usuario: usuario ? usuario.nombre : "",
+                  desde: filtros.desde,
+                  hasta: filtros.hasta,
+                };
+                exportarAlertasPdf(visibles, info);
+              }}
+            >
+              Exportar PDF
+            </button>
+          </div>
+        ) : null}
 
         <ResumenConteos
           alertas={alertas}
@@ -118,7 +121,10 @@ export function PaginaAlertas() {
 
       {alertaAbierta ? (
         <Modal alCerrar={function () { ponSeleccionada(null); }}>
-          <DetalleAlerta alerta={alertaAbierta} />
+          <DetalleAlerta
+            alerta={alertaAbierta}
+            puedeExportar={usuario && usuario.rol === "administrador"}
+          />
         </Modal>
       ) : null}
     </div>
