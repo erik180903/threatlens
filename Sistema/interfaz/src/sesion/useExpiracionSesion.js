@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 
 // Minutos de inactividad permitidos antes de cerrar la sesion (RF17: 30 min).
-const LIMITE_MS = 30 * 1000;
+const LIMITE_MS = 30 * 60 * 1000;
 
 // Eventos que cuentan como actividad del usuario.
 //const EVENTOS = ["mousedown", "keydown", "scroll", "touchstart", "mousemove"];
-const EVENTOS = ["mousedown", "keydown"];
+const EVENTOS = ["mousedown", "keydown", "scroll", "touchstart", "mousemove"];
 
 // Cierra la sesion tras 30 min sin actividad. Guarda la hora de la ultima
 // actividad y la revisa cada 30 s; asi funciona aunque la pestana se haya
@@ -29,11 +29,10 @@ export function useExpiracionSesion(alExpirar) {
 
     const revisor = setInterval(function () {
       const inactivo = Date.now() - ultimaActividad.current;
-      console.log("inactivo (ms):", inactivo);
       if (inactivo >= LIMITE_MS) {
         alExpirarRef.current();
       }
-    }, 2 * 1000);
+    }, 10 * 1000);
 
     // Limpieza: quitar escuchas y detener el revisor al desmontar.
     return function () {
