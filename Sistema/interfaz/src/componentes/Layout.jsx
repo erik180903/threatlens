@@ -24,9 +24,10 @@ export function Layout() {
   function alCerrarSesion() {
     sesion.cerrar();
     navegar("/login", { replace: true });
-  // RF17: cerrar la sesion automaticamente tras 30 min de inactividad.
-    useExpiracionSesion(alCerrarSesion);
   }
+
+  // RF17: cerrar la sesion automaticamente tras 30 min de inactividad.
+  useExpiracionSesion(alCerrarSesion);
 
   function alAlternarMenu() {
     ponMenuAbierto(!menuAbierto);
