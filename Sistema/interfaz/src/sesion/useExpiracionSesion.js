@@ -31,7 +31,7 @@ export function useExpiracionSesion(alExpirar) {
       if (inactivo >= LIMITE_MS) {
         alExpirarRef.current();
       }
-    }, 30 * 1000);
+    }, 2 * 1000);
 
     // Limpieza: quitar escuchas y detener el revisor al desmontar.
     return function () {
