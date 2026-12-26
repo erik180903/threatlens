@@ -29,6 +29,7 @@ export function useExpiracionSesion(alExpirar) {
 
     const revisor = setInterval(function () {
       const inactivo = Date.now() - ultimaActividad.current;
+      console.log("inactivo (ms):", inactivo);
       if (inactivo >= LIMITE_MS) {
         alExpirarRef.current();
       }
