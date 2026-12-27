@@ -13,7 +13,7 @@ export function RutaProtegida(props) {
   }
 
   if (props.soloAdmin && usuario.rol !== "administrador") {
-    return <Navigate to="/alertas" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   return props.children;

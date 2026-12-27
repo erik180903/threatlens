@@ -43,7 +43,7 @@ export function PaginaLogin() {
 
       const datos = await respuesta.json();
       sesion.iniciar({ nombre: datos.nombre, rol: datos.rol, token: datos.token });
-      navegar("/alertas", { replace: true });
+      navegar("/dashboard", { replace: true });
     } catch (e) {
       ponError("No se pudo conectar con el servidor. Intenta de nuevo.");
     }

@@ -56,8 +56,11 @@ export function Layout() {
 
         <div className="shell__panel">
           <nav className="shell__menu">
-            <NavLink to="/alertas" className={claseEnlace} onClick={alNavegar}>
-              Alertas
+            <NavLink to="/dashboard" className={claseEnlace} onClick={alNavegar}>
+              Dashboard
+            </NavLink>
+            <NavLink to="/historial" className={claseEnlace} onClick={alNavegar}>
+              Historial
             </NavLink>
             {/* Solo los administradores ven la gestion de usuarios y equipos. */}
             {usuario && usuario.rol === "administrador" ? (

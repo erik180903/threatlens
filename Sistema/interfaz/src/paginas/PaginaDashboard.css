@@ -1,0 +1,95 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.panel__titulo {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.panel__subtitulo {
+  margin: 4px 0 0;
+  color: var(--texto-tenue);
+  font-size: 14px;
+}
+
+.panel__tarjetas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.panel__tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--superficie);
+}
+
+.panel__tarjeta-etiqueta { color: var(--texto-tenue); font-size: 13px; }
+.panel__tarjeta-valor { font-size: 32px; font-weight: 700; line-height: 1; }
+.panel__tarjeta-pie { color: var(--texto-tenue); font-size: 12px; }
+
+.panel__tarjeta--primario .panel__tarjeta-valor { color: var(--primario); }
+.panel__tarjeta--admin .panel__tarjeta-valor { color: #dd6b20; }
+.panel__tarjeta--activo .panel__tarjeta-valor { color: #c53030; }
+
+.panel__recientes {
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--superficie);
+  padding: 18px;
+}
+
+.panel__recientes-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.panel__seccion-titulo { margin: 0; font-size: 16px; font-weight: 600; }
+
+.panel__enlace { color: var(--primario); font-size: 13px; text-decoration: none; }
+.panel__enlace:hover { text-decoration: underline; }
+
+.panel__lista { list-style: none; margin: 0; padding: 0; }
+
+.panel__fila {
+  display: grid;
+  grid-template-columns: 110px 1fr 170px 150px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--borde);
+  font-size: 14px;
+}
+
+.panel__badge {
+  justify-self: start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.panel__badge--alto { background: rgba(197, 48, 48, 0.15); color: #fc8181; }
+.panel__badge--medio { background: rgba(221, 107, 32, 0.15); color: #f6ad55; }
+.panel__badge--bajo { background: rgba(56, 161, 105, 0.15); color: #68d391; }
+
+.panel__fila-equipo { color: var(--texto-tenue); font-family: monospace; font-size: 13px; }
+.panel__fila-fecha { color: var(--texto-tenue); font-size: 13px; text-align: right; }
+
+.panel__vacio { color: var(--texto-tenue); }
+
+@media (max-width: 800px) {
+  .panel__tarjetas { grid-template-columns: repeat(2, 1fr); }
+  .panel__fila { grid-template-columns: 90px 1fr; }
+  .panel__fila-equipo, .panel__fila-fecha { display: none; }
+}

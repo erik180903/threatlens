@@ -4,6 +4,7 @@ import { PaginaAlertas } from "./paginas/PaginaAlertas";
 import { PaginaUsuarios } from "./paginas/PaginaUsuarios";
 import { PaginaLogin } from "./paginas/PaginaLogin";
 import { RutaProtegida } from "./sesion/RutaProtegida";
+import { PaginaDashboard } from "./paginas/PaginaDashboard";
 
 import "./App.css";
 
@@ -22,8 +23,9 @@ function App() {
           </RutaProtegida>
         }
       >
-        <Route index element={<Navigate to="/alertas" replace />} />
-        <Route path="alertas" element={<PaginaAlertas />} />
+        <Route index element={<Navigate to="/dashboard" replace />} />
+        <Route path="dashboard" element={<PaginaDashboard />} />
+        <Route path="historial" element={<PaginaAlertas />} />
         <Route
           path="usuarios"
           element={
@@ -35,7 +37,7 @@ function App() {
       </Route>
 
       {/* Cualquier ruta desconocida regresa a las alertas. */}
-      <Route path="*" element={<Navigate to="/alertas" replace />} />
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
   );
 }
