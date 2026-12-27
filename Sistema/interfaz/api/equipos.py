@@ -26,34 +26,45 @@ def _equipos():
     col.create_index("host", unique=True)
     return col
 
-def admin_valido(headers):
+def sesion_valida(headers):
+    # Devuelve el contenido del token (usuario y rol) si es valido, o None.
     autorizacion = headers.get("Authorization", "")
     token = autorizacion.replace("Bearer ", "", 1).strip()
     try:
         partes = token.split(".")
         if len(partes) != 2:
-            return False
+            return None
         cuerpo_b64 = partes[0]
         firma = partes[1]
         secreto = os.environ["AUTH_SECRET"].encode("utf-8")
         esperada = hmac.new(secreto, cuerpo_b64.encode("utf-8"), hashlib.sha256).digest()
         esperada_b64 = base64.urlsafe_b64encode(esperada).decode("utf-8").rstrip("=")
         if not hmac.compare_digest(firma, esperada_b64):
-            return False
+            return None
         relleno = "=" * (-len(cuerpo_b64) % 4)
         cuerpo = json.loads(base64.urlsafe_b64decode(cuerpo_b64 + relleno))
         if cuerpo.get("exp", 0) < int(time.time()):
-            return False
-        return cuerpo.get("rol") == "administrador"
+            return None
+        return cuerpo
     except Exception:
-        return False
+        return None
+
+
+def admin_valido(headers):
+    sesion = sesion_valida(headers)
+    return sesion is not None and sesion.get("rol") == "administrador"
 
 
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        if not admin_valido(self.headers):
+        sesion = sesion_valida(self.headers)
+        if sesion is None:
             return self._responder(401, {"error": "No autorizado."})
-        lista = list(_equipos().find({}, {"_id": 0}))
+        # El admin ve todos los equipos; un usuario personal solo los suyos.
+        if sesion.get("rol") == "administrador":
+            lista = list(_equipos().find({}, {"_id": 0}))
+        else:
+            lista = list(_equipos().find({"usuario": sesion.get("usuario", "")}, {"_id": 0}))
         self._responder(200, lista)
 
     def do_POST(self):
