@@ -5,7 +5,6 @@ import { DetalleAlerta } from "../componentes/DetalleAlerta";
 import { FiltrosAlertas, FILTROS_VACIOS } from "../componentes/FiltrosAlertas";
 import { ResumenConteos } from "../componentes/ResumenConteos";
 import { Modal } from "../componentes/Modal";
-import { GraficasAlertas } from "../componentes/GraficasAlertas";
 import { useSesion } from "../sesion/ProveedorSesion";
 import { exportarAlertasPdf } from "../utiles/exportarPdf";
 
@@ -72,7 +71,6 @@ export function PaginaAlertas() {
 
   return (
     <div className="alertas">
-      <GraficasAlertas alertas={alertas} />
       <section className="alertas__lista">
         <h2 className="app__titulo">
           Historial de alertas

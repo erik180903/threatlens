@@ -1,0 +1,52 @@
+.dona {
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--superficie);
+  padding: 18px;
+}
+
+.dona__titulo { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+
+.dona__cuerpo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dona__grafica {
+  position: relative;
+  flex: 0 0 180px;
+  width: 180px;
+  height: 180px;
+}
+
+.dona__centro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dona__centro-num { font-size: 26px; font-weight: 700; line-height: 1; }
+.dona__centro-txt { color: var(--texto-tenue); font-size: 12px; }
+
+.dona__leyenda { list-style: none; margin: 0; padding: 0; flex: 1; }
+
+.dona__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+.dona__punto { width: 10px; height: 10px; border-radius: 2px; flex: 0 0 auto; }
+.dona__nombre { flex: 1; }
+.dona__pct { color: var(--texto-tenue); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 700px) {
+  .dona__cuerpo { flex-direction: column; }
+}

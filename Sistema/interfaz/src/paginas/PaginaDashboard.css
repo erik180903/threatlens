@@ -93,3 +93,9 @@
   .panel__fila { grid-template-columns: 90px 1fr; }
   .panel__fila-equipo, .panel__fila-fecha { display: none; }
 }
+
+.panel__graficas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

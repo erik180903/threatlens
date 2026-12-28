@@ -3,6 +3,8 @@ import { useAlertas } from "../datos/useAlertas";
 import { useSesion } from "../sesion/ProveedorSesion";
 import { formatearFecha } from "../utiles/fecha";
 import "./PaginaDashboard.css";
+import { GraficasAlertas } from "../componentes/GraficasAlertas";
+import { GraficaDona } from "../componentes/GraficaDona";
 
 const VECTOR_TEXTO = {
   phishing: "Phishing",
@@ -82,6 +84,11 @@ export function PaginaDashboard() {
             </div>
           );
         })}
+      </section>
+
+      <section className="panel__graficas">
+        <GraficasAlertas alertas={alertas} />
+        <GraficaDona alertas={alertas} />
       </section>
 
       <section className="panel__recientes">
