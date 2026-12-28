@@ -86,3 +86,106 @@
   font-size: 12px;
   line-height: 1.45;
 }
+
+.login__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login__escudo {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--primario);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.login__lema {
+  margin: 0;
+  color: var(--texto-tenue);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.login__titulo {
+  margin: 8px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.login__aviso {
+  padding: 9px 12px;
+  border-left: 3px solid #dd6b20;
+  border-radius: 6px;
+  background: rgba(221, 107, 32, 0.12);
+  color: #f6ad55;
+  font-size: 13px;
+}
+
+.login__clave {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login__clave input {
+  flex: 1;
+  width: 100%;
+  padding-right: 38px;
+}
+
+.login__ojo {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.login__ojo svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--texto-tenue);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.login__protegido {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.login__linea {
+  flex: 1;
+  height: 1px;
+  background: var(--borde);
+}
+
+.login__protegido-txt {
+  color: var(--texto-tenue);
+  font-size: 11px;
+}
+
+.login__chips {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.login__chip {
+  padding: 5px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  font-size: 12px;
+  color: #68d391;
+}

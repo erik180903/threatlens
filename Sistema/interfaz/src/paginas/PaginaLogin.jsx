@@ -19,6 +19,9 @@ export function PaginaLogin() {
   const error = estadoError[0];
   const ponError = estadoError[1];
 
+  const estadoVerClave = useState(false);
+  const verClave = estadoVerClave[0];
+  const ponVerClave = estadoVerClave[1];
 
   async function alEnviar(evento) {
     evento.preventDefault();
@@ -52,8 +55,20 @@ export function PaginaLogin() {
   return (
     <div className="login">
       <form className="login__tarjeta" onSubmit={alEnviar}>
-        <div className="login__marca">ThreatLens</div>
-        <p className="login__subtitulo">Acceso al panel de monitoreo</p>
+        <div className="login__logo">
+          <svg className="login__escudo" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3 20 6v5c0 4.5-3.1 7.8-8 9-4.9-1.2-8-4.5-8-9V6Z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+          <span className="login__marca">ThreatLens</span>
+        </div>
+        <p className="login__lema">Sistema de detección para PYMES</p>
+
+        <h1 className="login__titulo">Iniciar sesión</h1>
+        <p className="login__subtitulo">Accede con tus credenciales corporativas</p>
+
+        <div className="login__aviso">Acceso restringido a personal autorizado</div>
+
         <label className="login__campo">
           <span>Usuario</span>
           <input
@@ -68,13 +83,29 @@ export function PaginaLogin() {
 
         <label className="login__campo">
           <span>Contraseña</span>
-          <input
-            type="password"
-            value={clave}
-            onChange={function (e) {
-              ponClave(e.target.value);
-            }}
-          />
+          <span className="login__clave">
+            <input
+              type={verClave ? "text" : "password"}
+              value={clave}
+              onChange={function (e) {
+                ponClave(e.target.value);
+              }}
+            />
+            <button
+              type="button"
+              className="login__ojo"
+              onClick={function () {
+                ponVerClave(!verClave);
+              }}
+              aria-label={verClave ? "Ocultar contraseña" : "Mostrar contraseña"}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+                {verClave ? <path d="M4 4l16 16" /> : null}
+              </svg>
+            </button>
+          </span>
         </label>
 
         {error ? <p className="login__error">{error}</p> : null}
@@ -83,9 +114,15 @@ export function PaginaLogin() {
           Entrar
         </button>
 
-        <p className="login__nota">
-          Ingresa con las credenciales que te asignaron.
-        </p>
+        <div className="login__protegido">
+          <span className="login__linea"></span>
+          <span className="login__protegido-txt">protegido por</span>
+          <span className="login__linea"></span>
+        </div>
+        <div className="login__chips">
+          <span className="login__chip">● Microsoft Defender</span>
+          <span className="login__chip">● ML activo</span>
+        </div>
       </form>
     </div>
   );
