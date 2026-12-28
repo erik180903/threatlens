@@ -1,0 +1,35 @@
+.equiposd__titulo { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+
+.equiposd__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.equiposd__tarjeta {
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--superficie);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.equiposd__fila-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.equiposd__estado { font-size: 12px; }
+.equiposd__estado--on { color: #68d391; }
+.equiposd__estado--off { color: var(--texto-tenue); }
+
+.equiposd__alertas { font-size: 12px; color: var(--texto-tenue); }
+.equiposd__alertas--hay { color: #fc8181; font-weight: 600; }
+
+.equiposd__host { font-weight: 600; font-family: monospace; }
+.equiposd__meta { color: var(--texto-tenue); font-size: 13px; font-family: monospace; }
+.equiposd__vacio { color: var(--texto-tenue); }

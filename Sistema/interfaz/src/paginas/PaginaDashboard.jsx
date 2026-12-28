@@ -5,6 +5,8 @@ import { formatearFecha } from "../utiles/fecha";
 import "./PaginaDashboard.css";
 import { GraficasAlertas } from "../componentes/GraficasAlertas";
 import { GraficaDona } from "../componentes/GraficaDona";
+import { useEquipos } from "../datos/useEquipos";
+import { TarjetasEquipos } from "../componentes/TarjetasEquipos";
 
 const VECTOR_TEXTO = {
   phishing: "Phishing",
@@ -23,6 +25,8 @@ export function PaginaDashboard() {
   const alertas = datos.alertas;
   const cargando = datos.cargando;
   const error = datos.error;
+  const datosEquipos = useEquipos();
+  const equipos = datosEquipos.equipos;
 
   const sesion = useSesion();
   const usuario = sesion.usuario;
@@ -90,6 +94,12 @@ export function PaginaDashboard() {
         <GraficasAlertas alertas={alertas} />
         <GraficaDona alertas={alertas} />
       </section>
+
+      <TarjetasEquipos
+        equipos={equipos}
+        alertas={alertas}
+        titulo={esAdmin ? "Estado de equipos registrados" : "Mi equipo"}
+      />
 
       <section className="panel__recientes">
         <div className="panel__recientes-cabecera">
