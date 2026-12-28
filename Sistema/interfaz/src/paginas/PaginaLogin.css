@@ -189,3 +189,13 @@
   font-size: 12px;
   color: #68d391;
 }
+
+.login__logo-img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  align-self: center;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
