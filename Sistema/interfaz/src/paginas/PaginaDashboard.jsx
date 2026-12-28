@@ -7,6 +7,8 @@ import { GraficasAlertas } from "../componentes/GraficasAlertas";
 import { GraficaDona } from "../componentes/GraficaDona";
 import { useEquipos } from "../datos/useEquipos";
 import { TarjetasEquipos } from "../componentes/TarjetasEquipos";
+import { useConfig } from "../datos/useConfig";
+import { PanelEstado } from "../componentes/PanelEstado";
 
 const VECTOR_TEXTO = {
   phishing: "Phishing",
@@ -27,6 +29,9 @@ export function PaginaDashboard() {
   const error = datos.error;
   const datosEquipos = useEquipos();
   const equipos = datosEquipos.equipos;
+  const datosConfig = useConfig();
+  const intervalo = datosConfig.intervalo;
+  const guardarIntervalo = datosConfig.guardar;
 
   const sesion = useSesion();
   const usuario = sesion.usuario;
@@ -99,6 +104,13 @@ export function PaginaDashboard() {
         equipos={equipos}
         alertas={alertas}
         titulo={esAdmin ? "Estado de equipos registrados" : "Mi equipo"}
+      />
+
+      <PanelEstado
+        alertas={alertas}
+        intervalo={intervalo}
+        esAdmin={esAdmin}
+        alGuardar={guardarIntervalo}
       />
 
       <section className="panel__recientes">
