@@ -14,7 +14,7 @@ const NIVELES = [
   { valor: "bajo", texto: "Riesgo bajo" },
 ];
 
-export const FILTROS_VACIOS = { vector: "todos", nivel: "todos", texto: "", desde: "", hasta: "" };
+export const FILTROS_VACIOS = { vector: "todos", nivel: "todos", equipo: "todos", texto: "", desde: "", hasta: "" };
 
 export function FiltrosAlertas(props) {
   const filtros = props.filtros;
@@ -30,6 +30,7 @@ export function FiltrosAlertas(props) {
   const hayFiltro =
     filtros.vector !== "todos" ||
     filtros.nivel !== "todos" ||
+    filtros.equipo !== "todos" ||
     filtros.texto !== "" ||
     filtros.desde !== "" ||
     filtros.hasta !== "";
@@ -73,6 +74,22 @@ export function FiltrosAlertas(props) {
           return (
             <option key={n.valor} value={n.valor}>
               {n.texto}
+            </option>
+          );
+        })}
+      </select>
+      <select
+        className="filtros__select"
+        value={filtros.equipo}
+        onChange={function (e) {
+          cambiar("equipo", e.target.value);
+        }}
+      >
+        <option value="todos">Todos los equipos</option>
+        {props.equipos.map(function (eq) {
+          return (
+            <option key={eq} value={eq}>
+              {eq}
             </option>
           );
         })}

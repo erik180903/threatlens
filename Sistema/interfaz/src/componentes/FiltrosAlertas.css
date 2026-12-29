@@ -91,3 +91,31 @@
 .alertas__exportar:hover {
   opacity: 0.9;
 }
+
+.alertas__paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.alertas__conteo { color: var(--texto-tenue); font-size: 13px; }
+
+.alertas__paginas { display: flex; align-items: center; gap: 10px; }
+
+.alertas__pagina-actual { color: var(--texto-tenue); font-size: 13px; }
+
+.alertas__pagina-boton {
+  padding: 6px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.alertas__pagina-boton:disabled { opacity: 0.4; cursor: default; }

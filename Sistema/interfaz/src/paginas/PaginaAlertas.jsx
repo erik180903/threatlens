@@ -8,6 +8,8 @@ import { Modal } from "../componentes/Modal";
 import { useSesion } from "../sesion/ProveedorSesion";
 import { exportarAlertasPdf } from "../utiles/exportarPdf";
 
+const POR_PAGINA = 10;
+
 export function PaginaAlertas() {
   const datos = useAlertas();
   const alertas = datos.alertas;
@@ -25,6 +27,16 @@ export function PaginaAlertas() {
   const filtros = estadoFiltros[0];
   const ponFiltros = estadoFiltros[1];
 
+  const estadoPagina = useState(1);
+  const pagina = estadoPagina[0];
+  const ponPagina = estadoPagina[1];
+
+  // Al cambiar cualquier filtro, se regresa a la primera pagina.
+  function actualizarFiltros(nuevos) {
+    ponFiltros(nuevos);
+    ponPagina(1);
+  }
+
   if (cargando) {
     return <p className="app__estado">Cargando alertas…</p>;
   }
@@ -37,24 +49,32 @@ export function PaginaAlertas() {
     return a.id === seleccionada;
   });
 
-  // Dato derivado: se recalcula en cada pintado a partir de las alertas
-  // y los filtros. No es estado porque no es informacion nueva.
+  // Lista de equipos distintos que aparecen en las alertas (para el filtro).
+  const equiposUnicos = [];
+  alertas.forEach(function (a) {
+    if (a.equipo && equiposUnicos.indexOf(a.equipo) === -1) {
+      equiposUnicos.push(a.equipo);
+    }
+  });
+  equiposUnicos.sort();
+
+  // Dato derivado: alertas que pasan todos los filtros.
   const visibles = alertas.filter(function (a) {
     if (filtros.vector !== "todos" && a.tipo_amenaza !== filtros.vector) {
       return false;
     }
-
     if (filtros.nivel !== "todos" && a.nivel_severidad !== filtros.nivel) {
       return false;
     }
-
+    if (filtros.equipo !== "todos" && a.equipo !== filtros.equipo) {
+      return false;
+    }
     if (filtros.texto !== "") {
       const buscado = filtros.texto.toLowerCase();
       const coincide =
         a.descripcion.toLowerCase().includes(buscado) ||
         a.equipo.toLowerCase().includes(buscado) ||
         a.id.toLowerCase().includes(buscado);
-
       if (!coincide) {
         return false;
       }
@@ -69,6 +89,12 @@ export function PaginaAlertas() {
     return true;
   });
 
+  // Paginacion: se corta la lista visible en bloques de POR_PAGINA.
+  const totalPaginas = Math.max(1, Math.ceil(visibles.length / POR_PAGINA));
+  const paginaSegura = Math.min(pagina, totalPaginas);
+  const inicio = (paginaSegura - 1) * POR_PAGINA;
+  const paginadas = visibles.slice(inicio, inicio + POR_PAGINA);
+
   return (
     <div className="alertas">
       <section className="alertas__lista">
@@ -81,8 +107,12 @@ export function PaginaAlertas() {
           </span>
         </h2>
 
-        <FiltrosAlertas filtros={filtros} ponFiltros={ponFiltros} />
-        
+        <FiltrosAlertas
+          filtros={filtros}
+          ponFiltros={actualizarFiltros}
+          equipos={equiposUnicos}
+        />
+
         {usuario && usuario.rol === "administrador" ? (
           <div className="alertas__acciones">
             <button
@@ -106,15 +136,48 @@ export function PaginaAlertas() {
           alertas={alertas}
           vectorActivo={filtros.vector}
           alElegir={function (clave) {
-            ponFiltros({ ...filtros, vector: clave });
+            actualizarFiltros({ ...filtros, vector: clave });
           }}
         />
 
         <TablaAlertas
-          alertas={visibles}
+          alertas={paginadas}
           seleccionada={seleccionada}
           alSeleccionar={ponSeleccionada}
         />
+
+        {visibles.length > 0 ? (
+          <div className="alertas__paginacion">
+            <span className="alertas__conteo">
+              Mostrando {paginadas.length} de {visibles.length}
+            </span>
+            <div className="alertas__paginas">
+              <button
+                type="button"
+                className="alertas__pagina-boton"
+                disabled={paginaSegura <= 1}
+                onClick={function () {
+                  ponPagina(paginaSegura - 1);
+                }}
+              >
+                Anterior
+              </button>
+              <span className="alertas__pagina-actual">
+                {paginaSegura} / {totalPaginas}
+              </span>
+              <button
+                type="button"
+                className="alertas__pagina-boton"
+                disabled={paginaSegura >= totalPaginas}
+                onClick={function () {
+                  ponPagina(paginaSegura + 1);
+                }}
+              >
+                Siguiente
+              </button>
+            </div>
+          </div>
+        ) : null}
       </section>
 
       {alertaAbierta ? (
