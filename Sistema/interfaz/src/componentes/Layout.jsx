@@ -44,7 +44,7 @@ export function Layout() {
     <div className="shell">
       <aside className={claseNav}>
         <div className="shell__cabecera">
-          <div className="shell__marca">ThreatLens</div>
+          <img className="shell__logo" src="/logo.png" alt="ThreatLens" />
           <button
             className="shell__hamburguesa"
             onClick={alAlternarMenu}

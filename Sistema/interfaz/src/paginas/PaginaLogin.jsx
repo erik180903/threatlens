@@ -56,7 +56,6 @@ export function PaginaLogin() {
     <div className="login">
       <form className="login__tarjeta" onSubmit={alEnviar}>
         <img className="login__logo-img" src="/logo.png" alt="ThreatLens — Sistema de detección para PYMES" />
-        <p className="login__lema">Sistema de detección para PYMES</p>
 
         <h1 className="login__titulo">Iniciar sesión</h1>
         <p className="login__subtitulo">Accede con tus credenciales corporativas</p>
