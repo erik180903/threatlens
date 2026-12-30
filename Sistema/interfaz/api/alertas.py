@@ -46,13 +46,15 @@ def _usuarios():
     return _cliente["threatlens"]["usuarios"]
 
 def leer_alertas(valores=None, limite=500):
-    # valores=None  -> todas las alertas (lo usa el administrador).
+    # valores=None  ->   todas las alertas (lo usa el administrador).
     # valores=lista -> solo alertas cuyo campo "equipo" este en esa lista
     #                  (los equipos asignados al usuario + su correo).
     if valores is None:
         filtro = {}
     else:
         filtro = {"equipo": {"$in": valores}}
+    # No se muestran las alertas marcadas como falso positivo.
+    filtro["estado"] = {"$ne": "falso_positivo"}
     cursor = (
         _coleccion()
         .find(filtro, {"_id": 0})
