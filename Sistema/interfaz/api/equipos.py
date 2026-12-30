@@ -83,6 +83,7 @@ class handler(BaseHTTPRequestHandler):
                 "sistema": (datos.get("sistema") or "Por detectar").strip(),
                 "estado": "Activo",
                 "usuario": (datos.get("usuario") or "").strip(),
+                "area": (datos.get("area") or "").strip(),
             }
             _equipos().replace_one({"host": host}, doc, upsert=True)
             self._responder(200, {"ok": True})

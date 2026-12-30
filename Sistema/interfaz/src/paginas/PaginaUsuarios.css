@@ -173,3 +173,54 @@
 .formulario__boton:hover {
   filter: brightness(1.07);
 }
+
+.admin__celda-icono {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--primario);
+  color: #06201d;
+  font-size: 12px;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.admin__alertas {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--texto-tenue);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin__alertas--hay { background: rgba(197, 48, 48, 0.15); color: #fc8181; }
+
+.admin__editar {
+  margin-right: 8px;
+  padding: 5px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.admin__editar:hover { border-color: var(--primario); }
+
+.formulario__nota { margin: -4px 0 8px; color: var(--texto-tenue); font-size: 13px; }

@@ -88,6 +88,28 @@ class handler(BaseHTTPRequestHandler):
         except Exception as e:
             self._responder(500, {"error": str(e)})
 
+    def do_PUT(self):
+        if not admin_valido(self.headers):
+            return self._responder(401, {"error": "No autorizado."})
+        try:
+            largo = int(self.headers.get("Content-Length", 0))
+            datos = json.loads(self.rfile.read(largo) or b"{}")
+            usuario = (datos.get("usuario") or "").strip()
+            if usuario == "":
+                return self._responder(400, {"error": "Falta el usuario."})
+            # Solo se editan estos campos; la contrasena no se toca aqui.
+            cambios = {
+                "nombre": (datos.get("nombre") or "").strip(),
+                "correo": (datos.get("correo") or "").strip(),
+                "rol": datos.get("rol") or "personal",
+            }
+            resultado = _usuarios().update_one({"usuario": usuario}, {"$set": cambios})
+            if resultado.matched_count == 0:
+                return self._responder(404, {"error": "Usuario no encontrado."})
+            self._responder(200, {"ok": True})
+        except Exception as e:
+            self._responder(500, {"error": str(e)})
+
     def do_DELETE(self):
         if not admin_valido(self.headers):
             return self._responder(401, {"error": "No autorizado."})
