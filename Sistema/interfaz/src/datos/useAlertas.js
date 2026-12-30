@@ -1,10 +1,5 @@
 import { useEffect, useState } from "react";
 
-// Mientras no exista el repositorio ni la API, las alertas se leen
-// como archivos estaticos desde public/datos/. Cuando el backend este
-// en linea esta lista se reemplaza por una sola llamada a
-// /api/alertas, y ningun componente que use este hook se entera.
-
 export function useAlertas() {
   const estadoAlertas = useState([]);
   const alertas = estadoAlertas[0];
@@ -18,12 +13,16 @@ export function useAlertas() {
   const error = estadoError[0];
   const ponError = estadoError[1];
 
+  // Cambiar este numero vuelve a disparar la descarga (sirve para refrescar
+  // despues de marcar un falso positivo, por ejemplo).
+  const estadoRecarga = useState(0);
+  const recarga = estadoRecarga[0];
+  const ponRecarga = estadoRecarga[1];
+
   useEffect(function () {
-    // Bandera para no tocar el estado si el componente desaparece
-    // antes de que termine la descarga.
     let vigente = true;
 
-        async function cargar() {
+    async function cargar() {
       try {
         const sesionCruda = localStorage.getItem("tl_sesion");
         const sesion = sesionCruda ? JSON.parse(sesionCruda) : null;
@@ -56,7 +55,11 @@ export function useAlertas() {
     return function () {
       vigente = false;
     };
-  }, []);
+  }, [recarga]);
 
-  return { alertas, cargando, error };
+  function recargar() {
+    ponRecarga(recarga + 1);
+  }
+
+  return { alertas, cargando, error, recargar };
 }

@@ -15,6 +15,7 @@ export function PaginaAlertas() {
   const alertas = datos.alertas;
   const cargando = datos.cargando;
   const error = datos.error;
+  const recargar = datos.recargar;
   const sesion = useSesion();
   const usuario = sesion.usuario;
 
@@ -185,6 +186,25 @@ export function PaginaAlertas() {
           <DetalleAlerta
             alerta={alertaAbierta}
             puedeExportar={usuario && usuario.rol === "administrador"}
+            alVerEquipo={function (equipo) {
+              actualizarFiltros({ ...filtros, equipo: equipo });
+              ponSeleccionada(null);
+            }}
+            alMarcarFalsoPositivo={async function (id) {
+              const sesionCruda = localStorage.getItem("tl_sesion");
+              const s = sesionCruda ? JSON.parse(sesionCruda) : null;
+              const token = s ? s.token : "";
+              await fetch("/api/falso_positivo", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: "Bearer " + token,
+                },
+                body: JSON.stringify({ id: id }),
+              });
+              ponSeleccionada(null);
+              recargar();
+            }}
           />
         </Modal>
       ) : null}

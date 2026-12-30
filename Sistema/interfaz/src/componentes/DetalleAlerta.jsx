@@ -206,6 +206,13 @@ export function DetalleAlerta(props) {
     <article
       className={"detalle-alerta detalle-alerta--" + alerta.nivel_severidad}
     >
+      <nav className="detalle-alerta__migas">
+        <span>Dashboard</span>
+        <span className="detalle-alerta__sep">›</span>
+        <span>Historial</span>
+        <span className="detalle-alerta__sep">›</span>
+        <span className="detalle-alerta__miga-actual">Alerta #{alerta.id}</span>
+      </nav>
       <CabeceraAlerta
         alerta={alerta}
         contexto={contextoDe(vector, evento)}
@@ -248,17 +255,41 @@ export function DetalleAlerta(props) {
       <Recomendaciones recomendaciones={alerta.recomendaciones} />
 
       {props.puedeExportar ? (
-        <div className="detalle-alerta__acciones">
+      <div className="detalle-alerta__acciones">
+        <button
+          type="button"
+          className="detalle-alerta__accion"
+          onClick={function () {
+            props.alVerEquipo(alerta.equipo);
+          }}
+        >
+          Ver historial del equipo
+        </button>
+
+        {props.puedeExportar ? (
           <button
             type="button"
-            className="alertas__exportar"
+            className="detalle-alerta__accion"
             onClick={function () {
               exportarAlertaPdf(alerta);
             }}
           >
             Exportar esta alerta a PDF
           </button>
-        </div>
+        ) : null}
+
+        {props.puedeExportar ? (
+          <button
+            type="button"
+            className="detalle-alerta__accion detalle-alerta__accion--fp"
+            onClick={function () {
+              props.alMarcarFalsoPositivo(alerta.id);
+            }}
+          >
+            Marcar como falso positivo
+          </button>
+        ) : null}
+      </div>
       ) : null}
     </article>
   );

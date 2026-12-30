@@ -49,6 +49,38 @@
 
 .detalle-alerta__acciones {
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   justify-content: flex-end;
   margin-top: 16px;
 }
+
+.detalle-alerta__accion {
+  padding: 8px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.detalle-alerta__accion:hover { border-color: var(--primario); }
+
+.detalle-alerta__accion--fp {
+  border-color: #dd6b20;
+  color: #f6ad55;
+}
+
+.detalle-alerta__migas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--texto-tenue);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.detalle-alerta__sep { opacity: 0.6; }
+.detalle-alerta__miga-actual { color: var(--texto); }
